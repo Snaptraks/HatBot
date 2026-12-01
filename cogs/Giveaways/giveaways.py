@@ -276,6 +276,33 @@ class Giveaways(commands.Cog):
         else:
             interaction.extras["error_handled"] = False
 
+    @giveaway.command(name="ongoing")
+    @app_commands.checks.has_any_role(*HVC_STAFF_ROLES)
+    async def giveaway_ongoing(self, interaction: discord.Interaction) -> None:
+        """List the ongoing giveaways."""
+        description_entries: list[str] = []
+
+        for giveaway in await self._get_ongoing_giveaways():
+            assert giveaway.channel_id is not None
+            channel = self.bot.get_channel(giveaway.channel_id)
+
+            assert isinstance(channel, discord.TextChannel)
+            assert giveaway.message_id is not None
+
+            description_entries.append(
+                f"- {giveaway.game.title_link} "
+                f"({channel.jump_url}/{giveaway.message_id}, "
+                f"ends {discord.utils.format_dt(giveaway.trigger_at, 'R')})"
+            )
+
+        embed = discord.Embed(
+            title=f"{len(description_entries)} Ongoing Giveaways",
+            color=EMBED_COLOR,
+            description="\n".join(description_entries),
+        )
+
+        await interaction.response.send_message(embed=embed, ephemeral=True)
+
     @giveaway.command(name="remaining")
     @app_commands.describe(page="Page number to display")
     @app_commands.checks.has_any_role(*HVC_STAFF_ROLES)
