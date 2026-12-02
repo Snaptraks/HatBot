@@ -57,7 +57,7 @@ class Giveaways(commands.Cog):
         for t in self._tasks.values():
             t.cancel()
 
-    async def interaction_check(self, interaction: discord.Interaction) -> bool:  # ty:ignore[invalid-method-override]
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
         """Check to make sure commands for this Cog are only run in servers we want."""
         name = getattr(interaction.command, "qualified_name", "Unknown")
         LOGGER.debug(f"Running check for interaction {name}")
@@ -207,8 +207,8 @@ class Giveaways(commands.Cog):
         await self._end_giveaway(giveaway)
 
         # the following attributes should never be None
-        channel = self.bot.get_partial_messageable(giveaway.channel_id)  # type: ignore[not-none]
-        message = channel.get_partial_message(giveaway.message_id)  # type: ignore[not-none]
+        channel = self.bot.get_partial_messageable(giveaway.channel_id)  # ty: ignore[invalid-argument-type]
+        message = channel.get_partial_message(giveaway.message_id)  # ty: ignore[invalid-argument-type]
         embed.set_image(url=game_image_url)
         try:
             await message.edit(embed=embed, view=None)
@@ -523,7 +523,7 @@ class Giveaways(commands.Cog):
 
         async with self.bot.db.session() as session, session.begin():
             model_view = View(
-                guild_id=message.guild.id,  # type: ignore[not-none]
+                guild_id=message.guild.id,  # ty: ignore[missing-union-attribute]
                 message_id=message.id,
                 components=[
                     Component(name=name, component_id=component_id)
@@ -548,7 +548,7 @@ class Giveaways(commands.Cog):
         return GiveawayView(
             self.bot,
             giveaway,
-            components_id={c.name: c.component_id for c in view_model.components},  # type: ignore[not-none]
+            components_id={c.name: c.component_id for c in view_model.components},  # ty: ignore[missing-union-attribute]
         )
 
     async def _add_entry(
@@ -574,7 +574,7 @@ class Giveaways(commands.Cog):
                     Entry.user_id == user.id,
                     Entry.giveaway_id == giveaway_id,
                 )
-            )  # pyright: ignore[reportAssignmentType]
+            )  # ty: ignore[invalid-assignment]
 
         if result.rowcount == 0:
             LOGGER.debug(f"No entry to remove for {user} on giveaway {giveaway_id}")

@@ -286,7 +286,7 @@ class Halloween(commands.Cog):
         await interaction.response.send_modal(modal)
         await modal.wait()
 
-        to_trade: list[str] = modal.loot_select.component.values  # type: ignore[reportAttributeAccessIssue]
+        to_trade: list[str] = modal.loot_select.component.values  # ty: ignore[missing-attribute]
 
         trades_content: list[str] = []
         for traded in to_trade:
@@ -1028,7 +1028,7 @@ class Halloween(commands.Cog):
         if member is not None:
             guild = member.guild
 
-        guild_id = member.guild.id if member is not None else guild.id  # type: ignore[not-none]
+        guild_id = member.guild.id if member is not None else guild.id  # ty: ignore[missing-union-attribute]
 
         async with self.bot.db.session() as session, session.begin():
             event_log = EventLog(

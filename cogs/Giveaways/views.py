@@ -59,10 +59,10 @@ class GiveawayView(ui.View):
 
     @property
     def cog(self) -> Giveaways:
-        return self.bot.get_cog("Giveaways")  # type: ignore[correct-type]
+        return self.bot.get_cog("Giveaways")  # ty: ignore[invalid-explicit-return]
 
     async def update_embed(self, interaction: discord.Interaction) -> None:
-        embed = interaction.message.embeds[0]  # type: ignore[not-none]
+        embed = interaction.message.embeds[0]  # ty: ignore[missing-union-attribute]
         entries = await self.cog._count_giveaway_entries(self.giveaway_id)
         embed.set_footer(text=f"{entries} entries")
 

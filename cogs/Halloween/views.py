@@ -112,7 +112,7 @@ class HalloweenStartView(ui.LayoutView):
 
     @property
     def cog(self) -> Halloween:
-        return self.bot.get_cog("Halloween")  # type: ignore[correct-type]
+        return self.bot.get_cog("Halloween")  # ty: ignore[invalid-explicit-return]
 
 
 class TreatButton(ui.Button["TrickOrTreaterView"]):
@@ -205,7 +205,7 @@ class TreatModal(ui.Modal, title="Select a treat!"):
         assert interaction.message is not None
         assert interaction.guild is not None
 
-        selected_treat: str = self.treat_select.component.values[0]  # type: ignore[reportAttributeAccessIssue]
+        selected_treat: str = self.treat_select.component.values[0]  # ty: ignore[missing-attribute]
         treat = self.view.cog._get_treat_by_name(selected_treat)
 
         LOGGER.info(
@@ -303,7 +303,7 @@ class TrickOrTreaterView(ui.LayoutView):
 
     @property
     def cog(self) -> Halloween:
-        return self.bot.get_cog("Halloween")  # type: ignore[correct-type]
+        return self.bot.get_cog("Halloween")  # ty: ignore[invalid-explicit-return]
 
     async def on_timeout(self) -> None:
         LOGGER.debug(f"View on {self.message} has timed out, editing the message.")
@@ -311,8 +311,8 @@ class TrickOrTreaterView(ui.LayoutView):
         self.description.content = (
             f"## They thank everyone for the {self.requested_treat}s!"
         )
-        self.bottom.children[0].content = "See you for the next trick-or-treater!"  # type: ignore[reportAttributeAccessIssue]
-        self.bottom.accessory.disabled = True  # type: ignore[reportAttributeAccessIssue]
+        self.bottom.children[0].content = "See you for the next trick-or-treater!"  # ty: ignore[missing-attribute]
+        self.bottom.accessory.disabled = True  # ty: ignore[missing-attribute]
 
         await self.message.edit(view=self)
 

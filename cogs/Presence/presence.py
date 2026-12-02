@@ -33,8 +33,8 @@ class Presence(commands.Cog):
         self.change_presence.cancel()
         await self.bot.change_presence(activity=None)
 
-    async def cog_check(self, ctx: Context) -> bool:  # ty:ignore[invalid-method-override]
-        return await self.bot.is_owner(ctx.author)
+    async def cog_check(self, ctx: Context) -> bool:
+        return await self.bot.is_owner(ctx.author)  # ty: ignore[invalid-argument-type]
 
     @tasks.loop(hours=1)
     async def change_presence(self) -> None:

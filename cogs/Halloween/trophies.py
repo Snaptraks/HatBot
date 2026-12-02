@@ -34,7 +34,7 @@ if TYPE_CHECKING:
 PATH = Path(__file__).parent
 LOGGER = logging.getLogger(__name__)
 MC_CONSOLE_CHANNEL = 1420817181721104415  # Hatventures Community
-# MC_CONSOLE_CHANNEL = 588171779957063680  # Bot Testing Server
+# MC_CONSOLE_CHANNEL = 588171779957063680  # Bot Testing Server  # noqa: ERA001
 
 
 # Maybe add milestones if the event is very popular?
@@ -119,7 +119,7 @@ class Trophies(commands.Cog):
             self.trophy_commands = f.readlines()
 
         # Add the subcommands to the /halloween command group
-        self.halloween_cog: Halloween = self.bot.get_cog("Halloween")  # type: ignore[]
+        self.halloween_cog: Halloween = self.bot.get_cog("Halloween")  # ty: ignore[invalid-assignment]
 
         self.halloween_cog.halloween.add_command(
             app_commands.Command(

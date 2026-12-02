@@ -105,7 +105,7 @@ class AvatarRepository:
             # we ignore type checking here because if the dates are None and fallback
             # is False, it will raise an error in parse_events anyway
             if not event.fallback and (
-                event.start_date <= lookup_date <= event.end_date  # type: ignore[not-none]
+                event.start_date <= lookup_date <= event.end_date  # ty: ignore[unsupported-operator]
             ):
                 LOGGER.debug(f"Found event {event.name}.")
                 return event
